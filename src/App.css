@@ -1,0 +1,369 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111;
+  padding: 16px;
+}
+
+.game-screen {
+  position: relative;
+  width: 1200px;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #ece7db;
+  border: 2px solid #111;
+}
+
+.room-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.status-bar {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #111;
+  padding: 10px 14px;
+  border-radius: 10px;
+  z-index: 5;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.status-item {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.image-button {
+  position: absolute;
+  z-index: 4;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.image-button:hover {
+  transform: scale(1.08);
+}
+
+.image-button:active {
+  transform: scale(1.02);
+}
+
+.image-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.image-button img {
+  width: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.next-turn-button {
+  z-index: 6;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.48);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.panel-modal {
+  position: relative;
+  width: min(700px, 92%);
+  max-height: 85%;
+  overflow-y: auto;
+  background: #f7f4ec;
+  border: 3px solid #111;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: 2px solid #111;
+  background: #fff;
+  padding: 6px 10px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.panel-content h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 28px;
+}
+
+.meta {
+  margin-top: 0;
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.news-card,
+.calendar-news-box,
+.trade-box,
+.asset-box,
+.portfolio-row {
+  border: 2px solid #111;
+  background: #fffdf7;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.news-card h3,
+.calendar-news-box h3 {
+  margin-top: 0;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.calendar-day {
+  border: 2px solid #111;
+  border-radius: 10px;
+  padding: 12px;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.calendar-day.active {
+  background: #f7e7a7;
+}
+
+.stock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.stock-row {
+  border: 2px solid #111;
+  border-radius: 12px;
+  padding: 14px;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+}
+
+.stock-row.selected {
+  background: #ece6d6;
+}
+
+.stock-row p {
+  margin: 6px 0 0 0;
+}
+
+.up {
+  color: #0a8a2a;
+  font-weight: 700;
+}
+
+.down {
+  color: #c42c2c;
+  font-weight: 700;
+}
+
+.trade-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trade-box h3 {
+  margin: 0 0 4px 0;
+}
+
+.trade-box p {
+  margin: 0;
+}
+
+.trade-input {
+  padding: 12px;
+  border: 2px solid #111;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.trade-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.buy-btn,
+.sell-btn {
+  flex: 1;
+  border: 2px solid #111;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.buy-btn {
+  background: #cbeec8;
+}
+
+.sell-btn {
+  background: #f2c2c2;
+}
+
+.asset-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.asset-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.asset-box span {
+  color: #555;
+}
+
+.asset-box strong {
+  font-size: 20px;
+}
+
+.portfolio-table {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.portfolio-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.portfolio-row p {
+  margin: 6px 0 0 0;
+}
+
+.portfolio-value {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.empty-text {
+  margin: 0;
+  font-weight: 700;
+}
+
+.game-over-box {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  z-index: 25;
+  background: rgba(255, 250, 230, 0.95);
+  border: 3px solid #111;
+  border-radius: 14px;
+  padding: 14px 20px;
+  text-align: center;
+}
+
+.game-over-box h2 {
+  margin: 0 0 6px 0;
+}
+
+.game-over-box p {
+  margin: 0;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .status-bar {
+    width: 94%;
+  }
+
+  .status-item {
+    font-size: 14px;
+  }
+
+  .panel-content h2 {
+    font-size: 22px;
+  }
+
+  .calendar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .asset-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-row {
+    flex-direction: column;
+  }
+
+  .portfolio-value {
+    text-align: left;
+  }
+}
